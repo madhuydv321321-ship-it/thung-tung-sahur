@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100d24">
+  <title>Tung Tung Sahur Jarvis</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">✦</span><div><b>TUNG TUNG JARVIS</b><small>Friendly assistant</small></div></div>
+      <div class="status" id="networkStatus"><i></i><span>Checking…</span></div>
+    </header>
+
+    <section class="stage">
+      <div class="mode-line"><span id="modeLabel">OFFLINE MODE</span><span class="bundle">★ MAIN BUNDLE EQUIPPED</span></div>
+      <button class="character" id="character" aria-label="Tung Tung Sahur character. Double-click to open settings">
+        <div class="wood-head"><div class="grain"></div><div class="eye left"></div><div class="eye right"></div><div class="mouth" id="mouth"></div></div>
+        <div class="body-wood"><span class="body-grain"></span></div>
+        <div class="arm arm-left"></div><div class="arm arm-right"></div>
+        <div class="leg leg-left"></div><div class="leg leg-right"></div>
+        <span class="tap-hint">DOUBLE-CLICK CHARACTER FOR MENU</span>
+      </button>
+      <div class="speech" id="speech">Hi! Main Tung Tung Sahur hoon. Mujhse baat karo!</div>
+      <div class="actions">
+        <button class="primary" id="talkBtn">🎙 Tap to talk</button>
+        <button class="secondary" id="sayHello">▶ Test voice</button>
+      </div>
+      <p class="note" id="voiceNote">Voice playback depends on voices installed on your device.</p>
+    </section>
+
+    <section class="quick">
+      <h2>Quick commands</h2>
+      <div class="chips">
+        <button data-command="time">Time batao</button>
+        <button data-command="date">Aaj ki date</button>
+        <button data-command="joke">Joke sunao</button>
+        <button data-command="torch">Torch</button>
+        <button data-command="youtube">YouTube kholo</button>
+      </div>
+      <p class="note">Phone actions need Android app permissions/integration. This HTML preview cannot directly control every phone feature.</p>
+    </section>
+  </main>
+
+  <dialog id="settings">
+    <div class="dialog-head"><div><small>PERSONALIZE</small><h2>Voice & Character Menu</h2></div><button class="close" id="closeMenu">✕</button></div>
+    <section class="menu-section">
+      <h3>Voice changer</h3>
+      <div class="choices" id="voiceChoices">
+        <button class="choice selected" data-voice="normal">Original-style</button>
+        <button class="choice" data-voice="robot">Robot</button>
+        <button class="choice" data-voice="funny">Funny</button>
+        <button class="choice" data-voice="recording">My recording</button>
+      </div>
+      <p class="note">“Original-style” is a generic voice setting, not an official or cloned character voice.</p>
+    </section>
+    <section class="menu-section">
+      <h3>Character changer</h3>
+      <div class="choices" id="characterChoices">
+        <button class="choice selected" data-character="tung">Tung Tung Sahur</button>
+        <button class="choice" data-character="buddy">Friendly Buddy</button>
+        <button class="choice" data-character="bot">Mini Robot</button>
+      </div>
+      <p class="note">Main Tung Tung Sahur bundle remains available. Online/offline switching never changes your selected character.</p>
+    </section>
+    <div class="dialog-foot"><button class="primary" id="applyMenu">Apply settings</button></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
